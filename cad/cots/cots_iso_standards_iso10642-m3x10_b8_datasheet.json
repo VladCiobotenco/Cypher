@@ -1,0 +1,43 @@
+{
+  "catalog": "iso_standards",
+  "part_number": "ISO10642-M3x10",
+  "mpn": "ISO10642-M3x10-A2",
+  "title": "ISO10642-M3x10 \u2014 M3x0.5 x 10 mm 18-8 Stainless Steel Flat Head Countersunk Screw (ISO 10642 / DIN 7991)",
+  "manufacturer": "ISO 10642 / DIN 7991 Standard",
+  "category": "fastener",
+  "cad_source_mode": "catalog_metadata_only",
+  "step_path": "",
+  "stl_path": "",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_iso_standards_iso10642-m3x10_b8_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "standard_designation": "ISO10642-M3x10",
+    "thread_designation": "M3-0.5",
+    "nominal_length_mm": 10.0,
+    "major_diameter_mm": 3.0,
+    "thread_pitch_mm": 0.5,
+    "head_diameter_mm": 5.5,
+    "head_height_mm": 3.0,
+    "hex_key_mm": 2.5,
+    "standard": "ISO 10642 / DIN 7991",
+    "material": "18-8 Stainless Steel (A2-70)",
+    "tensile_strength_mpa": 700.0,
+    "yield_strength_mpa": 450.0,
+    "rohs_compliant": true
+  },
+  "mating_and_integration_specs": {
+    "close_fit_clearance_hole_mm": 3.2,
+    "normal_fit_clearance_hole_mm": 3.4,
+    "tap_drill_hole_mm": 2.5,
+    "counterbore_diameter_mm": 6.5,
+    "counterbore_depth_mm": 3.0,
+    "countersink_diameter_mm": 6.7,
+    "countersink_angle_deg": 90.0,
+    "recommended_seating_torque_nm": 1.28,
+    "axial_proof_load_n": 3020.0
+  },
+  "geometry_skipped_reason": "build123d_not_installed",
+  "datasheet_pdf_url": "",
+  "distributor_url": "https://www.mcmaster.com/products/?searchTerm=ISO10642-M3x10-A2"
+}

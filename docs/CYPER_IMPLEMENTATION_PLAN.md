@@ -9,7 +9,7 @@
 
 ## 1. Course 10 Project Pitch (Send to TA / Prof to Lock In Grading)
 
-1. **Q1 — System Boundary:** A single, self-contained 3D-printed biometric desk vault (**Cyper**). Inside: ESP32 Dev Module on a soldered perfboard, flush 0.96" I2C OLED, recessed UART fingerprint sensor (or RFID fallback), MPU6050 IMU tamper detector, mechanical lid-closed endstop, internal servo deadbolt, RGB status indicator, and piezo buzzer. Outside: zero cloud, zero Wi-Fi, zero external app dependencies.
+1. **Q1 — System Boundary:** A single, self-contained hybrid biometric desk vault (**Cypher**): a **200 × 200 × 80 mm Ilyas KT30 hinged MDF box** paired with custom 3D-printed internals and an angled right-side sensor pod. Inside: ESP32 Dev Module + 400-pt breadboard, flush front 0.96" I2C OLED, MPU6050 IMU tamper detector, Makerbot mechanical endstop seated behind the lid catch collar, side-mounted SG90/MG90S servo deadbolt, 5 V buck converter + 2S LiPo battery bay, and a load-bearing 3D-printed false-floor platform. On the 3D-printed right-side pod: angled R307 optical fingerprint sensor, bare active (non-passive) buzzer behind acoustic slots, and a multipurpose push button. Outside: zero cloud, zero Wi-Fi, zero external app dependencies.
 2. **Q2 — Where Does Intelligence Live?** 100% on the **ESP32** using native **ESP-IDF + dual-core FreeRTOS** (Core 0 for sensing/I/O, Core 1 for the vault security state machine and NVS flash logging).
 3. **Q3 — One Hard Technical Problem:** Designing a **deterministic, fail-safe security state machine** that fuses three asynchronous inputs — UART biometric authentication, continuous 50 Hz IMU tamper/tilt variance detection, and mechanical lid-position interlock — with persistent **ESP32 NVS Flash** audit logging and jam-free servo deadbolt actuation.
 4. **Q4 — Minimum Testable Demo:** Close the lid → Cyper detects lid closure and engages the deadbolt automatically; shake or pick up the locked vault → IMU tamper alarm triggers immediately and logs the event to NVS; scan an unregistered finger → denied + lockout counter increments; scan an enrolled finger → deadbolt retracts cleanly and OLED displays the last tamper audit log.
@@ -26,9 +26,10 @@
 | **Fingerprint Sensor** | 1 | Lab 414 (`G10`) | Biometric unlock over UART2 *(verify exact model in Lab — usually AS608/R307; check if 3.3V or 5V!)* |
 | **MPU6050 IMU** | 1 | Home Kit / Lab 414 (`E10`) | Continuous tamper, shake & tilt detection (`0x68`, shared I2C) |
 | **Servomotor (SG90 / MG995)** | 1 | Lab 414 (`D14` + `D15`) | Internal linear/rotary deadbolt actuator |
-| **Mechanical Endstop** | 1 | Lab 414 (`C6`) | Lid-closed interlock (prevents deadbolt from firing while lid is open!) |
-| **RGB LED + Passive Buzzer** | 1 ea | Home Kit / Lab 414 (`D4`, `B19`) | Tactile audio feedback & status halo |
-| **Push Button + On/Off Switch** | 1 ea | Home Kit / Lab 414 (`D5/D6`, `C5`) | Internal Admin/Enroll button (only accessible when unlocked!) + power switch |
+| **Mechanical Endstop (Makerbot PCB)** | 1 | Lab 414 (`C6`) | Mounted at the base of `Lid_Catch_Loop` — physically confirms catch is seated before deadbolt fires! |
+| **Active (Non-Passive) Buzzer (`Ø12×9.5 mm`)** | 1 | Home Kit / Lab 414 (`B19`) | Fixed-pitch audio alerts & alarm; mounted inside R307 side pod behind sound slots (driven via NPN transistor from 5V rail) |
+| **Multipurpose Push Button + On/Off Switch** | 1 ea | Home Kit / Lab 414 (`D5/D6`, `C5`) | Multipurpose button on R307 side pod (admin actions strictly gated behind `OPEN` state) + power switch |
+| **Ilyas KT30 Hinged MDF Box (`200×200×80 mm`)** | 1 | ProfiArt Bucharest | Prefab hinged wooden outer shell (~50–65 RON); paired with 3D-printed interior platform, mounts & side pod |
 | **Buck Converter (5V)** | 1 | Lab 414 (`F13` / `G13`) | Clean 5V rail for servo + ESP32 `VIN` (prevents servo brownouts!) |
 | **7.4V 2S LiPo Battery** *(or USB-C 5V)* | 1 | Lab 414 (`Batteries`) | Optional cordless operation (or plug-in 5V/2A USB-C power) |
 | **Perfboard + Female Pin Headers** | 1 set | Lab 414 | Clean permanent wiring; ESP32 plugs into female headers so it's removable! |
@@ -50,10 +51,9 @@
 | **Fingerprint Sensor (`G10`)** | `RX` (ESP32) ← `TX` (Sensor) | `GPIO 16` | `UART_NUM_2` (`57600 baud`, 8N1) |
 | | `TX` (ESP32) → `RX` (Sensor) | `GPIO 17` | `UART_NUM_2` |
 | **Servo Deadbolt (`D14`)** | `PWM Signal` | `GPIO 18` | `LEDC` 50 Hz (1.0–2.0 ms pulse); **power servo from 5V Buck, NOT 3.3V!** |
-| **Lid-Closed Endstop (`C6`)** | `SW_LID` | `GPIO 33` | `GPIO_PULLUP_ENABLE` (`LOW` = lid physically closed) |
-| **Admin / Enroll Button (`D5`)** | `SW_ADMIN` | `GPIO 32` | `GPIO_PULLUP_ENABLE`, mounted **inside** the vault! |
-| **RGB Status LED (`D4`)** | `R / G / B` | `GPIO 25 / 26 / 27` | 220 Ω current-limiting resistors |
-| **Passive Buzzer (`B19`)** | `BUZZ` | `GPIO 4` | `LEDC` PWM + 220 Ω series resistor |
+| **Makerbot Lid-Catch Endstop (`C6`)** | `SW_LID` | `GPIO 33` | `GPIO_PULLUP_ENABLE` (`LOW` = `Lid_Catch_Loop` fully seated at base of collar) |
+| **Multipurpose Button (`D5`)** | `SW_MULTI` | `GPIO 32` | `GPIO_PULLUP_ENABLE`, mounted on **R307 side pod** (admin/enroll gated behind `OPEN` state; short/double/long press) |
+| **Active (Non-Passive) Buzzer (`B19`)** | `BUZZ` | `GPIO 4` | Digital ON/OFF GPIO via NPN transistor (`2N2222`/`BC547` + `1 kΩ` base resistor) to 5V rail; mounted inside R307 side pod |
 
 ### Power Stability Rule (Prevents Random Reboots)
 - Power the **Servo `VCC`** from the **5V rail** (Lab `F13` Buck Converter or 5V/2A USB supply), **never** from the ESP32 `3.3V` pin.
@@ -157,19 +157,24 @@ flowchart TD
 
 ---
 
-## 5. Finished-Product 3D Enclosure Design (Lab 314)
+## 5. Finished-Product Hybrid Enclosure Design (Ilyas KT30 + 3D-Printed Parts)
 
-Design a clean, minimalist **2-part + deadbolt** enclosure in Fusion 360 / Onshape / FreeCAD (~**130 × 95 × 65 mm**, 2.4 mm walls, matte black or grey PLA):
+See the full mechanical & Fusion 360 specification in [CYPHER_PHYSICAL_IMPLEMENTATION_PLAN.md](CYPHER_PHYSICAL_IMPLEMENTATION_PLAN.md).
 
-1. **Main Body (Bottom Vault):**
-   - **Front face:** Flush recessed cutout for the **0.96" OLED** (viewable window ~25 × 14 mm) + a tiny 5 mm frosted light-pipe hole for the **RGB status LED** + buzzer sound slots.
-   - **Top-front bevel or front face:** Recessed cutout for the **Fingerprint Sensor** pad so your thumb rests naturally.
-   - **Back face:** Clean cutout for USB-C power cable + flush `C5` On/Off rocker switch.
-   - **Interior:** 4× M3 standoffs for the soldered perfboard (positioned in a false-floor compartment or rear electronics bay so the user's storage compartment looks completely clean — no visible wires when you open the lid!), servo mount pocket, and `C6` lid-endstop mount.
-2. **Hinged Lid:**
-   - Simple print-in-place or M3-bolt rear hinge + a reinforced **internal catch loop** that the servo deadbolt slides straight through when closed (the PLA catch absorbs any pulling force, never the servo horn!).
-3. **Hidden Mechanical Fail-Safe:**
-   - Include a tiny recessed 2 mm pinhole on the bottom/side to manually push the deadbolt open with a paperclip if the battery ever dies completely.
+1. **Prefab Outer Shell — Ilyas KT30 Hinged MDF Box (`200 × 200 × 80 mm`):**
+   - **Front face:** Flush recessed cutout for the **0.96" OLED** (`26 × 15 mm` window) finished with a 3D-printed snap-in bezel + rear PCB cradle.
+   - **Right outer wall:** Single concealed **`Ø 10 mm` wire pass-through hole** hidden behind the 3D-printed side pod (no other exterior MDF cutouts needed for buzzer or button!).
+   - **Left outer wall:** Hidden **`Ø 2 mm` mechanical fail-safe pinhole** aligned with the sideways-sliding 6 mm square deadbolt pin.
+   - **Interior vertical split (`70 mm` inner height, measured on physical KT30):** **`32 mm`** lower electronics bay (ESP32, 400-pt half-size breadboard, 2S LiPo bay, LM2596 5 V buck tray, rigid MPU6050 boss, side-mounted SG90/MG90S deadbolt + upright MakerBot v1.2 endstop behind `Guide_Collar`) + **`3.2 mm`** ribbed 3D-printed false-floor platform (`184 × 184 mm` for `185 × 185 mm` inner cavity, fits Prusa MK3 `250 × 210 mm` bed; 4 corner legs + center support pillar) + **`~34.8 mm`** clean upper storage compartment (upper base + hollow `23 mm` skirted lid).
+2. **External 3D-Printed Right-Side Pod (`R307_Side_Pod`):**
+   - Houses **three** components in one clean 3D-printed module angled **`25°` toward the user**:
+     1. **R307 Optical Fingerprint Sensor**
+     2. **Bare Active Buzzer (`Ø 12 × 9.5 mm`)** behind integrated acoustic vent slots
+     3. **Multipurpose Push Button (`D5`)** (short/double/long press; admin actions firmware-gated behind `OPEN` state)
+   - Fastened via an under-box 3D-printed L-flange with 2× M3 screws threading downward from inside the MDF base into M3 heat-set inserts (paired with ≥8 mm rubber feet).
+3. **Hybrid Closing & Interlock System:**
+   - **Makerbot Endstop (`C6`)** mounted right at the **base of `Lid_Catch_Loop`** inside the front collar bay—physically confirms the catch is fully seated before the SG90 extends the deadbolt (`AUTO_LOCK_WAIT`), eliminating deadbolt-jam crashes.
+   - **Side-Pod Multipurpose Button (`D5`)** enables user-controlled modes (e.g., hold-open / stay-unlocked toggle while `OPEN`, OLED menu cycling, long-press enrollment, audit-log clear, future features).
 
 ---
 

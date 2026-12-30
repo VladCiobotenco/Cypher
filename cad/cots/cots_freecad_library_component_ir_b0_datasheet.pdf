@@ -1,0 +1,70 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 1395 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // Component_IR   Component_IR) Tj
+0 -14 Td
+/F1 10 Tf (freecad_library: Electronics Parts/Optical/Reflective sensor/Component_IR.step) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  catalog: freecad_library) Tj
+0 -14 Td
+/F1 9 Tf (  part_number: Component_IR) Tj
+0 -14 Td
+/F1 9 Tf (  repository_path: Electronics Parts/Optical/Reflective sensor/Component_IR.step) Tj
+0 -14 Td
+/F1 9 Tf (  source_repository_url: https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/HEAD/Electron) Tj
+0 -14 Td
+/F1 9 Tf (  cad_format: .step) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  note: Exact B-Rep bounding box & mounting clearances are extracted on fetch from the downloade) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: freecad_library | Manufacturer: FREECAD_LIBRARY) Tj
+0 -14 Td
+/F1 9 Tf (  * 3D CAD: downloaded vendor/repository STEP/STL.) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+1848
+%%EOF

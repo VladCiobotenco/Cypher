@@ -1,0 +1,27 @@
+{
+  "catalog": "adafruit",
+  "part_number": "1317 150mAh Lipo Battery",
+  "mpn": "1317 150mAh Lipo Battery",
+  "title": "adafruit: 1317 150mAh Lipo Battery/1317 150mAh Lipo Battery.step",
+  "manufacturer": "ADAFRUIT",
+  "category": "open_repository_3d_cad",
+  "cad_source_mode": "adafruit_repository_step_download",
+  "step_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_adafruit_1317_150mah_lipo_battery_b7.step",
+  "stl_path": "",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_adafruit_1317_150mah_lipo_battery_b7_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "catalog": "adafruit",
+    "part_number": "1317 150mAh Lipo Battery",
+    "repository_path": "1317 150mAh Lipo Battery/1317 150mAh Lipo Battery.step",
+    "source_repository_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/HEAD/1317%20150mAh%20Lipo%20Battery/1317%20150mAh%20Lipo%20Battery.step",
+    "cad_format": ".step"
+  },
+  "mating_and_integration_specs": {
+    "note": "Exact B-Rep bounding box & mounting clearances are extracted on fetch from the downloaded STEP/STL geometry."
+  },
+  "geometry_skipped_reason": "remote_cad_downloaded",
+  "datasheet_pdf_url": "",
+  "distributor_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/HEAD/1317%20150mAh%20Lipo%20Battery/1317%20150mAh%20Lipo%20Battery.step"
+}

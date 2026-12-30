@@ -1,0 +1,27 @@
+{
+  "catalog": "adafruit",
+  "part_number": "4440 0.91 OLED I2C Display",
+  "mpn": "4440 0.91 OLED I2C Display",
+  "title": "adafruit: 4440 0.91 OLED I2C Display/4440 0.91 OLED I2C Display.step",
+  "manufacturer": "ADAFRUIT",
+  "category": "open_repository_3d_cad",
+  "cad_source_mode": "adafruit_repository_step_download",
+  "step_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_adafruit_4440_0_91_oled_i2c_display_b3.step",
+  "stl_path": "",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_adafruit_4440_0_91_oled_i2c_display_b3_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "catalog": "adafruit",
+    "part_number": "4440 0.91 OLED I2C Display",
+    "repository_path": "4440 0.91 OLED I2C Display/4440 0.91 OLED I2C Display.step",
+    "source_repository_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/HEAD/4440%200.91%20OLED%20I2C%20Display/4440%200.91%20OLED%20I2C%20Display.step",
+    "cad_format": ".step"
+  },
+  "mating_and_integration_specs": {
+    "note": "Exact B-Rep bounding box & mounting clearances are extracted on fetch from the downloaded STEP/STL geometry."
+  },
+  "geometry_skipped_reason": "remote_cad_downloaded",
+  "datasheet_pdf_url": "",
+  "distributor_url": "https://raw.githubusercontent.com/adafruit/Adafruit_CAD_Parts/HEAD/4440%200.91%20OLED%20I2C%20Display/4440%200.91%20OLED%20I2C%20Display.step"
+}

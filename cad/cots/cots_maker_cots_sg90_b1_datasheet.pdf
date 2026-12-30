@@ -1,0 +1,100 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+6 0 obj
+<< /Length 2042 >>
+stream
+BT
+42 752 Td
+/F2 14 Tf (GEMCAD COTS ENGINEERING DATASHEET // sg90   SG90) Tj
+0 -14 Td
+/F1 10 Tf (SG90 9g Micro Servo) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (1. CATALOG IDENTIFICATION & SPECIFICATIONS) Tj
+0 -14 Td
+/F1 9 Tf (  part_id: sg90) Tj
+0 -14 Td
+/F1 9 Tf (  mass_g: 9.0) Tj
+0 -14 Td
+/F1 9 Tf (  bbox_mm: {'min_x_mm': -16.1, 'max_x_mm': 16.1, 'min_y_mm': -6.0, 'max_y_mm': 6.0, 'min_z_mm': ) Tj
+0 -14 Td
+/F1 9 Tf (  body_x: 22.5) Tj
+0 -14 Td
+/F1 9 Tf (  body_y: 12.0) Tj
+0 -14 Td
+/F1 9 Tf (  body_z: 22.7) Tj
+0 -14 Td
+/F1 9 Tf (  flange_x: 32.2) Tj
+0 -14 Td
+/F1 9 Tf (  flange_y: 12.0) Tj
+0 -14 Td
+/F1 9 Tf (  flange_t: 2.5) Tj
+0 -14 Td
+/F1 9 Tf (  flange_z_bottom: 15.8) Tj
+0 -14 Td
+/F1 9 Tf (  hole_pitch_x: 28.0) Tj
+0 -14 Td
+/F1 9 Tf (  hole_d: 2.1) Tj
+0 -14 Td
+/F1 9 Tf (  gear_boss_x: 5.5) Tj
+0 -14 Td
+/F1 9 Tf (  gear_boss_od: 11.8) Tj
+0 -14 Td
+/F1 9 Tf (  gear_boss_h: 4.0) Tj
+0 -14 Td
+/F1 9 Tf (  spline_od: 4.6) Tj
+0 -14 Td
+/F1 9 Tf (  spline_h: 2.3) Tj
+0 -14 Td
+/F1 9 Tf (  cable_exit_x: -11.25) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (2. MATING GEOMETRY, HOLE CALLOUTS & INTEGRATION SPECS) Tj
+0 -14 Td
+/F1 9 Tf (  mounting_holes: [{'x_mm': -14.0, 'y_mm': 0.0, 'z_mm': 15.8, 'diameter_mm': 2.1, 'thread': 'M2 ) Tj
+0 -14 Td
+/F1 9 Tf (  clearances_mm: {'body_xy_clearance_mm': 0.3, 'cable_relief_x_mm': 4.0, 'horn_swing_radius_mm':) Tj
+0 -14 Td
+/F1 9 Tf (  notes: ['Datum at body center X/Y, bottom face Z=0; spline at X=+5.5mm.']) Tj
+0 -14 Td
+/F1 9 Tf (----------------------------------------------------------------------------------------------) Tj
+0 -14 Td
+/F2 11 Tf (3. DESIGN & SOURCING NOTES) Tj
+0 -14 Td
+/F1 9 Tf (  * Catalog: maker_cots | Manufacturer: TowerPro / Generic 9g Micro Servo) Tj
+0 -14 Td
+/F1 9 Tf (  * 3D STEP/STL Build: skipped \(build123d not installed   run gemcad_setup\(adapter="opensource",) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2495
+%%EOF

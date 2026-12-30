@@ -1,0 +1,27 @@
+{
+  "catalog": "freecad_library",
+  "part_number": "Component_IR",
+  "mpn": "Component_IR",
+  "title": "freecad_library: Electronics Parts/Optical/Reflective sensor/Component_IR.step",
+  "manufacturer": "FREECAD_LIBRARY",
+  "category": "open_repository_3d_cad",
+  "cad_source_mode": "freecad_library_repository_step_download",
+  "step_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_freecad_library_component_ir_b0.step",
+  "stl_path": "",
+  "kicad_mod_path": "",
+  "datasheet_pdf_path": "F:\\Facultate\\AnIII\\Robotica\\Cypher\\cad\\cots\\cots_freecad_library_component_ir_b0_datasheet.pdf",
+  "downloaded_manufacturer_pdf": false,
+  "specifications": {
+    "catalog": "freecad_library",
+    "part_number": "Component_IR",
+    "repository_path": "Electronics Parts/Optical/Reflective sensor/Component_IR.step",
+    "source_repository_url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/HEAD/Electronics%20Parts/Optical/Reflective%20sensor/Component_IR.step",
+    "cad_format": ".step"
+  },
+  "mating_and_integration_specs": {
+    "note": "Exact B-Rep bounding box & mounting clearances are extracted on fetch from the downloaded STEP/STL geometry."
+  },
+  "geometry_skipped_reason": "remote_cad_downloaded",
+  "datasheet_pdf_url": "",
+  "distributor_url": "https://raw.githubusercontent.com/FreeCAD/FreeCAD-library/HEAD/Electronics%20Parts/Optical/Reflective%20sensor/Component_IR.step"
+}
